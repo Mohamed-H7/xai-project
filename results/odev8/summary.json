@@ -1,0 +1,104 @@
+{
+  "kurulum": {
+    "veri": 30000,
+    "dev": 24000,
+    "test": 6000,
+    "model": "models\\odev2_LightGBM.joblib",
+    "korunan_öznitelik": "SEX (1 = Erkek, 2 = Kadın); modele girmez",
+    "karar": "en riskli %20 yüksek risk (ret); eşikler dev katlama-dışı puanlarda seçilir",
+    "önyükleme": 1000,
+    "katlama": 5,
+    "shap_örnek": 3000,
+    "shap_arka_plan": 200,
+    "lightgbm": "4.7.0",
+    "sklearn": "1.10.0"
+  },
+  "AUC": {
+    "test": 0.7787701511561471,
+    "dev_katlama_dışı": 0.787499811423943,
+    "test_Erkek": 0.7727616452733876,
+    "test_Kadın": 0.7822480122730155,
+    "farkında_model_test": 0.7791550846619882
+  },
+  "taban_oranı_farkı_test": {
+    "değer": -0.02065931716158345,
+    "GA": [
+      -0.04190226298355227,
+      0.0017057480356142004
+    ]
+  },
+  "chouldechova_maks_hata": 8.326672684688674e-17,
+  "yoklama": {
+    "öznitelikler → SEX (LightGBM)": {
+      "AUC": 0.6420901680506192,
+      "GA": [
+        0.628999273070544,
+        0.6549394114641662
+      ],
+      "dev_katlama_dışı_AUC": 0.6356827868523113
+    },
+    "öznitelikler → SEX (lojistik)": {
+      "AUC": 0.5701719754568062,
+      "GA": [
+        0.5563515101102059,
+        0.5843076171071698
+      ]
+    },
+    "model puanı → SEX": {
+      "AUC": 0.4781764223717589,
+      "GA": [
+        0.46411479480599227,
+        0.49197315642570916
+      ]
+    }
+  },
+  "puan_farkı": {
+    "ham_log_odds": -0.08924701418005743,
+    "shap_toplamı": -0.08924701960164456
+  },
+  "politikalar": {
+    "Tek eşik": {
+      "aile": "gruba kör",
+      "eşik": 0.3267137163633585
+    },
+    "Eşit ret oranı": {
+      "aile": "bağımsızlık",
+      "eşik_Erkek": 0.3680146586785499,
+      "eşik_Kadın": 0.30438161192719665
+    },
+    "Eşit fırsat (TPR)": {
+      "aile": "ayrışma",
+      "hedef_TPR": 0.516705355620092,
+      "eşik_Erkek": 0.35295599461880234,
+      "eşik_Kadın": 0.3135296389230616
+    },
+    "Eşitlenmiş olasılıklar": {
+      "aile": "ayrışma",
+      "ortak_FPR": 0.11064212739394697,
+      "ortak_TPR": 0.5145955918025499,
+      "karışım_Erkek": {
+        "eşik1": 0.40313244441605545,
+        "eşik2": 0.31895041783411365,
+        "lam": 0.44851754649499853,
+        "w": 1.0
+      },
+      "karışım_Kadın": {
+        "eşik1": 0.31058205938555644,
+        "eşik2": 0.27773797442556525,
+        "lam": 0.9917622501960462,
+        "w": 0.9856331865154989
+      }
+    },
+    "Grup içi kalibrasyon": {
+      "aile": "yeterlilik",
+      "kalibre_eşik": 0.32961526954149034
+    },
+    "Eşit PPV": {
+      "aile": "yeterlilik",
+      "eşik_Erkek": 0.3171878988497346,
+      "eşik_Kadın": 0.33328366656104236,
+      "dev_|ΔPPV|": 0.00014439982427871811
+    }
+  },
+  "süre_sn": 177.5
+}

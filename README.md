@@ -28,6 +28,8 @@ odev5_figures.py    Ödev 5 rapor şekilleri (yalnızca results/odev5 CSV'lerind
 src/explainers.py   Ödev 6: SHAP-müd/yol, LIME (kendi uygulamamız), Örtme, kontroller, uyuşma ölçütleri,
                     yaprak rastgeleleştirici, bölünme eşiği geçişi
 odev6_evaluate.py   Ödev 6: açıklamaların değerlendirilmesi (akıl sağlığı, sadakat, kararlılık, uyuşma)
+src/fairness.py     Ödev 8: grup ölçütleri, önyükleme, son işlem politikaları, Chouldechova özdeşliği
+odev8_fairness.py   Ödev 8: modelin adalet denetimi (korunan öznitelik SEX)
 results/odev2/      tablolar (csv/json) ve şekiller
 models/             eğitilmiş modeller (Ödev 3–5 bunları kullanır)
 ```
@@ -94,3 +96,22 @@ python odev6_evaluate.py          # tam deney (results/odev6)
 | Özet | dört eksen, yöntem başına | `summary_table.csv`, `summary.json` |
 
 Şekiller `results/odev6/figures/`; özgün açıklamalar `phi_original.npz`. Tüm tohumlar `SEED = 42`'den türetilir.
+
+## Ödev 8
+Ödev 7 ayrı bir depodadır: https://github.com/Mohamed-H7/xai-token-attribution
+
+Ödev 8, Ödev 2'deki LightGBM'in adalet denetimidir. Korunan öznitelik `SEX` (1 = erkek, 2 = kadın)
+modele hiç girmedi; karar bağlamı Ödev 5–6 ile aynıdır (en riskli %20 "yüksek risk"). Politikalar dev
+kümesinin 5 katlı katlama-dışı puanlarında seçilir, holdout'ta ölçülür; güven aralıkları grup içinde
+tabakalı önyüklemedir (B = 1000). Ek paket gerekmez.
+```bash
+python odev8_fairness.py --fast   # duman testi (results/odev8_fast)
+python odev8_fairness.py          # tam deney (results/odev8)
+```
+| Adım | İçerik | Çıktı |
+|---|---|---|
+| 1 | grup büyüklükleri ve taban oranları (dev, test) | `gruplar.csv` |
+| 2 | grup başına yüksek risk oranı, TPR, FPR, FNR, PPV, NPV, ECE; Kadın − Erkek farkları %95 GA ile | `olcutler_tek_esik.csv` |
+| 3 | Chouldechova özdeşliği; FPR farkının taban oranı / PPV / FNR katkılarına Shapley ayrıştırması | `chouldechova.csv`, `fpr_ayristirma.csv` |
+| 4 | 6 son işlem politikası (tek eşik; eşit ret oranı; eşit fırsat; eşitlenmiş olasılıklar; grup içi kalibrasyon; eşit PPV) | `politikalar.csv`, `politika_tablosu.csv`, `politikalar_egitim.csv` |
+| 5 | SEX'in özniteliklerden ve puandan yoklanması; puan farkının TreeSHAP ile özniteliklere ayrıştırılması; SEX'li model | `yoklama_onem.csv`, `puan_farki_ayristirma.csv`, `farkinda_model.csv` |
